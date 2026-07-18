@@ -7,6 +7,7 @@ A real-time command-line audio player that perfectly synchronizes `.mp3` audio t
 * **Language:** Python 3.14
 * **Audio Engine:** Pygame (`pygame.mixer`)
 * **Standard Libraries:** `time`, `random`
+* Song Used - Janice STFU by Drake 
 
 
 ## 🧠 Core Engineering Concepts-
