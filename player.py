@@ -1,46 +1,38 @@
 import pygame
 import time
-import re
+import random
 
-pygame.mixer.init() # start 
+pygame.mixer.init()
 
 pygame.mixer.music.load("janice.mp3") 
-
 pygame.mixer.music.play()
 
+print("🎵  Playing Janice STFU..." , end='\n\n')
+
+with open("janice.lrc",'r') as f:
+    lines = f.readlines()  # list of strings
+    # print(lines)
+    # print(type(lines))    = list where each list element is one line of the song from janice.lrc 
+
 start = time.time()
-
-print("🎵 Playing Janice STFU...")
-
-with open("janice.lrc", "r") as f:
-    lines = f.readlines()
-
-
 for line in lines:
 
-    match = re.search(r"\[(\d+):(\d+\.\d+)\]", line)
+    # LRC format [mm : ss.xx]
+    minute = int(line[1:3])
+    second = float(line[4:9])
 
-    if match:
+    target = float((minute * 60) + second )
 
-        minute = int(match.group(1))
-        second = float(match.group(2))
+    time_elapsed = float(time.time() - start)
+    
+    wait = target - time_elapsed
+    
+    if(wait > 0):
+        time.sleep(wait)  # pause/freeze for exactly 'wait' seconds
+    
+    print('\033[96m', end='')  # aage jo bhi text aaye usko Cyan color mein print karna hai.
 
-        timestamp = minute * 60 + second
-
-        # Jab tak song us timestamp tak nahi pahunchta
-        while (time.time() - start) < timestamp:
-            time.sleep(0.01)
-
-    # Timestamp hata do
-    lyric = re.sub(r"\[.*?\]", "", line)
-
-    # Typing effect
-    for ch in lyric:
-        print(ch, end="", flush=True)
-        time.sleep(0.02)
-
-    print()
-
-while pygame.mixer.music.get_busy():
-    time.sleep(0.05)
+    for ch in line[10:]:  # remove timestamp 
+        print(ch, end='', flush=True)   # end='' Python ko batata hai ki "nayi line par mat jao, agla letter thik iske aage hi likhna" bcoz Python default \n maan leta h
+        time.sleep(random.uniform(0.03, 0.07))   # 0.03 se 0.07 seconds ke beech ka ek random time dega.
     
