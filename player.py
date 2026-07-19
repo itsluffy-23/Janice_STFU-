@@ -34,5 +34,5 @@ for line in lines:
 
     for ch in line[10:]:  # remove timestamp 
         print(ch, end='', flush=True)   # end='' Python ko batata hai ki "nayi line par mat jao, agla letter thik iske aage hi likhna" bcoz Python default \n maan leta h
-        time.sleep(random.uniform(0.03, 0.07))   # 0.03 se 0.07 seconds ke beech ka ek random time dega.
+        time.sleep(random.uniform(0.03, 0.04))   # 0.03 se 0.04 seconds ke beech ka ek random time dega.
     
