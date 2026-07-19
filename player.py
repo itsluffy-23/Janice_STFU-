@@ -7,7 +7,7 @@ pygame.mixer.init()
 pygame.mixer.music.load("janice.mp3") 
 pygame.mixer.music.play()
 
-print("🎵  Playing Janice STFU..." , end='\n\n')
+print("🎵  Playing Janice STFU..." , end='\n')
 
 with open("janice.lrc",'r') as f:
     lines = f.readlines()  # list of strings
@@ -30,7 +30,7 @@ for line in lines:
     if(wait > 0):
         time.sleep(wait)  # pause/freeze for exactly 'wait' seconds
     
-    print('\033[96m', end='')  # aage jo bhi text aaye usko Cyan color mein print karna hai.
+    print('\033[96m',end='\n')  # aage jo bhi text aaye usko Cyan color mein print karna hai.
 
     for ch in line[10:]:  # remove timestamp 
         print(ch, end='', flush=True)   # end='' Python ko batata hai ki "nayi line par mat jao, agla letter thik iske aage hi likhna" bcoz Python default \n maan leta h
