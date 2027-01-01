@@ -17,9 +17,9 @@ with open("janice.lrc",'r') as f:
 start = time.time()
 for line in lines:
 
-    # LRC format [mm : ss.xx]
-    minute = int(line[1:3])
-    second = float(line[4:9])
+    # LRC format [mm:ss.xx]
+    minute = int(line[1:3])  # mm 
+    second = float(line[4:9]) # ss.xx 
 
     target = float((minute * 60) + second )
 
